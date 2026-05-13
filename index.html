@@ -509,25 +509,15 @@ error: "### operacao" not found. (403 permission denied)
             // na prática, será um arquivo de texto com extensão .exe para simular download, interface limpa.
             const blockExe = document.getElementById('blockExe');
             
-            function downloadXExe() {
-                // Gerar conteúdo simulado do executável (apenas dados simples para demonstrar)
-                // É um binário simbólico para evitar qualquer risco, mas mantém o propósito.
-                const exeContent = `MZ\x90\x00\x03\x00\x00\x00\x04\x00\x00\x00\xFF\xFF\x00\x00\xB8\x00\x00\x00\x00\x00\x00\x00\x40\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00This is a simulated X.exe component for ViquinhoSystem. Safe demonstration.`;
-                // adicionar mais texto informativo e um cabeçalho falso para ser .exe, mas totalmente inofensivo.
-                const finalContent = exeContent + `\r\n[Viquinho Module X]\r\nVersão 2.4 • Sistema Operacional Simulado\r\nDownload realizado em ${new Date().toISOString()}`;
-                const blob = new Blob([finalContent], { type: 'application/vnd.microsoft.portable-executable' });
-                // fallback para tipo application/octet-stream para forçar download
-                const link = document.createElement('a');
-                const url = URL.createObjectURL(blob);
-                link.href = url;
-                link.download = 'x.exe';   // nome do arquivo
-                document.body.appendChild(link);
-                link.click();
-                document.body.removeChild(link);
-                setTimeout(() => {
-                    URL.revokeObjectURL(url);
-                }, 200);
-            }
+function downloadXExe() {
+    // Download do arquivo x.exe real localizado na mesma pasta
+    const link = document.createElement('a');
+    link.href = 'x.exe';
+    link.download = 'x.exe';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+}
             
             blockExe.addEventListener('click', (e) => {
                 e.stopPropagation();
