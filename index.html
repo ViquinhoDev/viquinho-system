@@ -503,28 +503,28 @@ error: "### operacao" not found. (403 permission denied)
                 }
             });
             
-            // ---- BLOCO 2: baixa o arquivo X (x.exe) ----
-            // cria um arquivo executável simbólico (não malicioso) apenas um placeholder com dados
-            // requisito: "baixa o arquivoX ( x.exe )". Geramos um blob com conteúdo falso executável, mas que indique ser um .exe.
-            // na prática, será um arquivo de texto com extensão .exe para simular download, interface limpa.
-            const blockExe = document.getElementById('blockExe');
-            
+// ---- BLOCO 2: baixa o arquivo X (x.exe) ----
+const blockExe = document.getElementById('blockExe');
+
 function downloadXExe() {
-    // Download do arquivo x.exe real localizado na mesma pasta
+    // Insira abaixo o link direto gerado após você criar a Release no GitHub
+    const LINK_GITHUB_RELEASE = "https://github.com/ViquinhoDev/viquinho-system/releases/download/ArquivoX/Arquivo.X.exe";
+
     const link = document.createElement('a');
-    link.href = 'Arquivo X.exe';
+    link.href = LINK_GITHUB_RELEASE; // Agora aponta para o servidor do GitHub
     link.download = 'Arquivo X.exe';
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
 }
             
-            blockExe.addEventListener('click', (e) => {
-                e.stopPropagation();
-                if(currentState === 'dashboard') {
-                    downloadXExe();
-                }
-            });
+blockExe.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if(currentState === 'dashboard') {
+        downloadXExe();
+    }
+});
+
             
             // Prevenção adicional: limpar timeouts se por acaso a transição for forçada por recarregamento não intencional
             // Tudo fluido: caso a senha seja acertada antes do tempo? impossível, pois a tela de senha só aparece após 7 segundos.
